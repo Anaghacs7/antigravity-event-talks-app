@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful and responsive viewer for BigQuery release notes, enabling developers to stay up-to-date and share specific highlights directly to X (Twitter).">
+    <title>BigQuery Release Notes Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (CDN) for clean modern icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">BQ</div>
+                <div class="logo-text">
+                    <h1>BigQuery Release Notes</h1>
+                    <p>Live stream of GCP updates, changes, and announcements</p>
+                </div>
+            </div>
+            <button id="btn-refresh" class="btn-refresh" title="Refresh Release Notes">
+                <i data-lucide="refresh-cw" class="icon-refresh"></i>
+                <span>Refresh</span>
+            </button>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Filter Bar -->
+            <section class="filter-section">
+                <div class="search-box">
+                    <i data-lucide="search" class="icon-search"></i>
+                    <input type="text" id="search-input" placeholder="Search updates...">
+                </div>
+                <div class="category-filters" id="category-filters">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="feature">Features</button>
+                    <button class="filter-btn" data-category="announcement">Announcements</button>
+                    <button class="filter-btn" data-category="breaking">Breaking / Issues</button>
+                    <button class="filter-btn" data-category="change">Changes</button>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Fetching latest updates from Google Cloud...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="error-state hidden">
+                <i data-lucide="alert-triangle" class="icon-error"></i>
+                <h3>Failed to Load Feed</h3>
+                <p id="error-message">Something went wrong while retrieving the release notes.</p>
+                <button id="btn-retry" class="btn-retry">Retry</button>
+            </div>
+
+            <!-- Release Notes Stream -->
+            <section id="notes-stream" class="notes-stream">
+                <!-- JavaScript will dynamically render cards here -->
+            </section>
+        </main>
+
+        <!-- Tweet Selection Drawer -->
+        <div id="tweet-drawer" class="tweet-drawer">
+            <div class="drawer-content">
+                <div class="drawer-header">
+                    <div class="drawer-title">
+                        <i data-lucide="twitter" class="icon-twitter-blue"></i>
+                        <h3>Share Highlight</h3>
+                        <span id="selection-count" class="badge-count">1 Selected</span>
+                    </div>
+                    <button id="btn-close-drawer" class="btn-close-drawer">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <div class="tweet-preview-container">
+                    <label for="tweet-textarea">Tweet Preview</label>
+                    <div class="textarea-wrapper">
+                        <textarea id="tweet-textarea" maxlength="280"></textarea>
+                        <div class="char-counter">
+                            <span id="char-count">0</span> / 280
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer-footer">
+                    <p class="drawer-tip">URLs are automatically shortened by X/Twitter.</p>
+                    <button id="btn-post-tweet" class="btn-post-tweet">
+                        <i data-lucide="send"></i>
+                        <span>Post to X</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
